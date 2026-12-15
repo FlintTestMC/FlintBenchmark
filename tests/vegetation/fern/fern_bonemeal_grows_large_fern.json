@@ -7,6 +7,14 @@
     "minecraftIds": ["minecraft:fern", "minecraft:large_fern", "minecraft:grass_block", "minecraft:bone_meal"], 
     "dependencies": [], 
     "setup": {
+        "world": {
+            "gamerules": {
+                "minecraft:spawn_mobs": false, 
+                "minecraft:advance_time": false, 
+                "minecraft:advance_weather": false, 
+                "minecraft:random_tick_speed": 0
+            }
+        }, 
         "cleanup": {
             "region": [ [-1, 0, -1], [1, 4, 1] ]
         }, 

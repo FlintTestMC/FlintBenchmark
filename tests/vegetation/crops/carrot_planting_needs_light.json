@@ -7,6 +7,14 @@
     "minecraftIds": ["minecraft:farmland", "minecraft:stone", "minecraft:carrot", "minecraft:carrots"], 
     "dependencies": [], 
     "setup": {
+        "world": {
+            "gamerules": {
+                "minecraft:spawn_mobs": false, 
+                "minecraft:advance_time": false, 
+                "minecraft:advance_weather": false, 
+                "minecraft:random_tick_speed": 0
+            }
+        }, 
         "cleanup": {
             "region": [ [-2, 0, -1], [6, 5, 1] ]
         }, 

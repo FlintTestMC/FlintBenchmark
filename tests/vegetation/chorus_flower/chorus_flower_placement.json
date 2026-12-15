@@ -7,6 +7,14 @@
     "minecraftIds": ["minecraft:chorus_flower", "minecraft:end_stone", "minecraft:stone"], 
     "dependencies": [], 
     "setup": {
+        "world": {
+            "gamerules": {
+                "minecraft:spawn_mobs": false, 
+                "minecraft:advance_time": false, 
+                "minecraft:advance_weather": false, 
+                "minecraft:random_tick_speed": 0
+            }
+        }, 
         "cleanup": {
             "region": [ [0, 0, 0], [4, 4, 0] ]
         }, 
