@@ -1,0 +1,43 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "observer_ignores_updates_on_other_faces", 
+    "description": "Changing blocks beside, above, below or behind an observer does not power it; it only reacts to updates on the face it is looking at.", 
+    "tags": ["redstone", "observer", "direction"], 
+    "minecraftIds": ["minecraft:observer", "minecraft:stone"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [2, 2, 1] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "place", 
+            "pos": [0, 1, 0], 
+            "block": {"id": "minecraft:observer", "facing": "east", "powered": false}
+        }, 
+        {
+            "at": 12, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:observer", "facing": "east", "powered": false} }
+            ]
+        }, 
+        { "at": 14, "do": "place", "pos": [0, 1, 1], "block": {"id": "minecraft:stone"} }, 
+        { "at": 15, "do": "place", "pos": [-1, 1, 0], "block": {"id": "minecraft:stone"} }, 
+        { "at": 16, "do": "place", "pos": [0, 1, -1], "block": {"id": "minecraft:stone"} }, 
+        { "at": 17, "do": "place", "pos": [0, 2, 0], "block": {"id": "minecraft:stone"} }, 
+        { "at": 18, "do": "place", "pos": [0, 0, 0], "block": {"id": "minecraft:stone"} }, 
+        {
+            "at": [19, 20, 21, 22, 23, 24], 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0], "is": {"id": "minecraft:observer", "facing": "east", "powered": false} }
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+

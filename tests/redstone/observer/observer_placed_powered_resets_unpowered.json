@@ -1,0 +1,34 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "observer_placed_powered_resets_unpowered", 
+    "description": "An observer placed with its powered state already true resets to unpowered without pulsing and does not light a lamp behind it.", 
+    "tags": ["redstone", "observer", "placement", "block-state"], 
+    "minecraftIds": ["minecraft:observer", "minecraft:redstone_lamp"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [2, 2, 1] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [ 0, 1, 0], "block": {"id": "minecraft:observer"     , "facing": "east", "powered": true} }, 
+                { "pos": [-1, 1, 0], "block": {"id": "minecraft:redstone_lamp"                                   } }  
+            ]
+        }, 
+        {
+            "at": [12, 13, 14, 15, 16], 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0] , "is": {"id": "minecraft:observer", "facing": "east", "powered": false} }, 
+                { "pos": [-1, 1, 0], "is": {"id": "minecraft:redstone_lamp", "lit": false}                  }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
