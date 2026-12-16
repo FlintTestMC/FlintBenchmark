@@ -1,0 +1,59 @@
+{
+    "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
+    "flintVersion": "1.0.0", 
+    "name": "observer_output_powers_only_behind", 
+    "description": "A powered observer facing east lights a redstone lamp behind it but does not light lamps beside it.", 
+    "tags": ["redstone", "observer", "signal", "direction"], 
+    "minecraftIds": ["minecraft:observer", "minecraft:stone", "minecraft:redstone_lamp"], 
+    "dependencies": [], 
+    "setup": {
+        "cleanup": {
+            "region": [ [-1, 0, -1], [2, 2, 1] ]
+        }
+    }, 
+    "timeline": [
+        {
+            "at": 0, 
+            "do": "place_each", 
+            "blocks": [
+                { "pos": [ 0, 1,  0], "block": {"id": "minecraft:observer"     , "facing": "east", "powered": false} }, 
+                { "pos": [-1, 1,  0], "block": {"id": "minecraft:redstone_lamp"                                    } }, 
+                { "pos": [ 0, 1,  1], "block": {"id": "minecraft:redstone_lamp"                                    } }, 
+                { "pos": [ 0, 1, -1], "block": {"id": "minecraft:redstone_lamp"                                    } }  
+            ]
+        }, 
+        {
+            "at": 12, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0] , "is": {"id": "minecraft:observer", "facing": "east", "powered": false} }, 
+                { "pos": [-1, 1, 0], "is": {"id": "minecraft:redstone_lamp", "lit": false}                  }, 
+                { "pos": [0, 1, 1] , "is": {"id": "minecraft:redstone_lamp", "lit": false}                  }, 
+                { "pos": [0, 1, -1], "is": {"id": "minecraft:redstone_lamp", "lit": false}                  }  
+            ]
+        }, 
+        { "at": 14, "do": "place", "pos": [1, 1, 0], "block": {"id": "minecraft:stone"} }, 
+        {
+            "at": 16, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0] , "is": {"id": "minecraft:observer", "facing": "east", "powered": true} }, 
+                { "pos": [-1, 1, 0], "is": {"id": "minecraft:redstone_lamp", "lit": true}                  }, 
+                { "pos": [0, 1, 1] , "is": {"id": "minecraft:redstone_lamp", "lit": false}                 }, 
+                { "pos": [0, 1, -1], "is": {"id": "minecraft:redstone_lamp", "lit": false}                 }  
+            ]
+        }, 
+        {
+            "at": 17, 
+            "do": "assert", 
+            "checks": [
+                { "pos": [0, 1, 0] , "is": {"id": "minecraft:observer", "facing": "east", "powered": true} }, 
+                { "pos": [-1, 1, 0], "is": {"id": "minecraft:redstone_lamp", "lit": true}                  }, 
+                { "pos": [0, 1, 1] , "is": {"id": "minecraft:redstone_lamp", "lit": false}                 }, 
+                { "pos": [0, 1, -1], "is": {"id": "minecraft:redstone_lamp", "lit": false}                 }  
+            ]
+        }
+    ], 
+    "breakpoints": []
+}
+
