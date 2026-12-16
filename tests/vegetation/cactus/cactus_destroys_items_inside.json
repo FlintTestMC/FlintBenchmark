@@ -2,7 +2,7 @@
     "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
     "flintVersion": "1.0.0", 
     "name": "cactus_destroys_items_inside", 
-    "description": "A dropped item inside a cactus block is destroyed by cactus damage, while an identical item on plain ground survives (only one item entity remains).", 
+    "description": "An item dropped onto a cactus is destroyed, while an identical item dropped onto plain stone survives.", 
     "tags": ["vegetation", "cactus", "damage", "item-entity"], 
     "minecraftIds": ["minecraft:cactus", "minecraft:sand", "minecraft:stone"], 
     "dependencies": [], 
@@ -26,18 +26,20 @@
             "do": "summon", 
             "entity_alias": "in_cactus", 
             "entity_type": "minecraft:item", 
-            "pos": [0.5, 2.3, 0.5], 
+            "pos": [0.5, 4, 0.5], 
             "Item": "{count: 1, id: \"minecraft:stone\"}", 
-            "PickupDelay": "32767s"
+            "PickupDelay": "32767s", 
+            "Motion": "[0.0d, 0.0d, 0.0d]"
         }, 
         {
             "at": 1, 
             "do": "summon", 
             "entity_alias": "control", 
             "entity_type": "minecraft:item", 
-            "pos": [3.5, 1.2, 0.5], 
+            "pos": [3.5, 4, 0.5], 
             "Item": "{count: 1, id: \"minecraft:stone\"}", 
-            "PickupDelay": "32767s"
+            "PickupDelay": "32767s", 
+            "Motion": "[0.0d, 0.0d, 0.0d]"
         }, 
         {
             "at": 3, 
@@ -59,7 +61,8 @@
                     "pos": [3.5, 1.2, 0.5], 
                     "position_tolerance": 0.5
                 }, 
-                { "pos": [0, 2, 0], "is": {"id": "minecraft:cactus"} }
+                { "pos": [0, 2, 0], "is": {"id": "minecraft:cactus"} }, 
+                {"entity_alias": "in_cactus", "is": "minecraft:item", "exists": false}
             ]
         }
     ], 
