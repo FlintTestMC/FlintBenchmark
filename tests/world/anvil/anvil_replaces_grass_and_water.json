@@ -2,9 +2,12 @@
     "$schema": "https://raw.githubusercontent.com/FlintTestMC/flint-core/refs/heads/main/flint-content/test_spec_schema.json", 
     "flintVersion": "1.0.0", 
     "name": "anvil_replaces_grass_and_water", 
-    "description": "A falling anvil replaces short grass one block below it and drops through a three-block water column, settling intact on the floor in both cases.", 
+    "description": "A falling anvil replaces short grass one block below it and settles on the floor after dropping through a three-block water column. It may chip on the longer fall.", 
     "tags": ["world", "anvil", "falling-block", "replaceable", "fluid"], 
-    "minecraftIds": ["minecraft:anvil", "minecraft:short_grass", "minecraft:water", "minecraft:stone"], 
+    "minecraftIds": [
+        "minecraft:anvil"        , "minecraft:chipped_anvil", "minecraft:short_grass"  , "minecraft:water"        , 
+        "minecraft:stone"        
+    ], 
     "dependencies": [], 
     "setup": {
         "cleanup": {
@@ -43,10 +46,16 @@
             "at": 40, 
             "do": "assert", 
             "checks": [
-                { "pos": [0, 3, 0], "is": {"id": "minecraft:air"                    } }, 
-                { "pos": [4, 5, 0], "is": {"id": "minecraft:air"                    } }, 
+                { "pos": [0, 3, 0], "is": {"id": "minecraft:air"} }, 
+                { "pos": [4, 5, 0], "is": {"id": "minecraft:air"} }, 
                 { "pos": [0, 2, 0], "is": {"id": "minecraft:anvil", "facing": "east"} }, 
-                { "pos": [4, 2, 0], "is": {"id": "minecraft:anvil", "facing": "east"} }  
+                {
+                    "pos": [4, 2, 0], 
+                    "is": [
+                        {"id": "minecraft:anvil"        , "facing": "east"}, 
+                        {"id": "minecraft:chipped_anvil", "facing": "east"}  
+                    ]
+                }
             ]
         }
     ], 
