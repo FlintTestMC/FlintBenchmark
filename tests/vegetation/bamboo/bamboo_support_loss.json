@@ -4,19 +4,19 @@
     "name": "bamboo_support_loss", 
     "description": "A bamboo column breaks from the bottom up once its supporting dirt is removed, and the broken stalks drop bamboo items.", 
     "tags": ["vegetation", "bamboo", "support", "neighbor-update", "drops"], 
-    "minecraftIds": ["minecraft:bamboo", "minecraft:dirt", "minecraft:item"], 
+    "minecraftIds": ["minecraft:bamboo", "minecraft:dirt", "minecraft:item", "minecraft:stone"], 
     "dependencies": [], 
     "setup": {
         "cleanup": {
-            "region": [ [0, 0, 0], [0, 6, 0] ]
+            "region": [ [-2, -1, -2], [2, 6, 2] ]
         }
     }, 
     "timeline": [
         {
             "at": 0, 
             "do": "fill", 
-            "region": [ [0, 0, 0], [0, 6, 0] ], 
-            "with": {"id": "minecraft:air"}
+            "region": [ [-2, -1, -2], [2, -1, 2] ], 
+            "with": {"id": "minecraft:stone"}
         }, 
         { "at": 1, "do": "place", "pos": [0, 0, 0], "block": {"id": "minecraft:dirt"} }, 
         { "at": 1, "do": "place", "pos": [0, 1, 0], "block": {"id": "minecraft:bamboo", "age": 0} }, 
