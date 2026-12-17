@@ -47,7 +47,7 @@
         {"at": 4, "do": "interact"}, 
         { "at": 5, "do": "tp", "entity_alias": "player", "pos": [3.5, 0, 4.5], "rot": [90, 0] }, 
         {"at": 5, "do": "interact"}, 
-        { "at": 6, "do": "tp", "entity_alias": "player", "pos": [8.5, 0, 4.5], "rot": [-90, 0] }, 
+        { "at": 6, "do": "tp", "entity_alias": "player", "pos": [5.5, 0, 4.5], "rot": [-90, 0] }, 
         {"at": 6, "do": "interact"}, 
         {
             "at": 7, 
