@@ -11,7 +11,7 @@
     "dependencies": [], 
     "setup": {
         "cleanup": {
-            "region": [ [-1, 0, -1], [7, 3, 1] ]
+            "region": [ [-1, 0, -3], [7, 3, 3] ]
         }
     }, 
     "timeline": [
