@@ -50,7 +50,7 @@
             ]
         }, 
         {
-            "at": 200, 
+            "at": 30, 
             "do": "assert", 
             "checks": [
                 {"is": "minecraft:item", "exists": true, "count": 1}, 
