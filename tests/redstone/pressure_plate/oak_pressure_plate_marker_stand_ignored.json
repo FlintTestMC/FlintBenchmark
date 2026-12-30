@@ -4,7 +4,7 @@
     "name": "oak_pressure_plate_marker_stand_ignored", 
     "description": "A marker armor stand does not power a wooden pressure plate (it ignores block triggers) while a normal armor stand on a second plate does.", 
     "tags": ["redstone", "pressure-plate", "entity-trigger"], 
-    "minecraftIds": ["minecraft:oak_pressure_plate"], 
+    "minecraftIds": ["minecraft:oak_pressure_plate", "minecraft:armor_stand"], 
     "dependencies": [], 
     "setup": {
         "cleanup": {

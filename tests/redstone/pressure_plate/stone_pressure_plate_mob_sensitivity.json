@@ -4,7 +4,7 @@
     "name": "stone_pressure_plate_mob_sensitivity", 
     "description": "A stone pressure plate ignores an item entity but is powered by an armor stand (a living entity), and releases once the armor stand is removed.", 
     "tags": ["redstone", "pressure-plate", "entity-trigger", "sensitivity"], 
-    "minecraftIds": ["minecraft:stone_pressure_plate"], 
+    "minecraftIds": ["minecraft:stone_pressure_plate", "minecraft:armor_stand", "minecraft:item"], 
     "dependencies": [], 
     "setup": {
         "cleanup": {
