@@ -4,7 +4,7 @@
     "name": "light_weighted_pressure_plate_power_levels", 
     "description": "A light weighted pressure plate outputs power equal to the number of entities on it, capped at 15.", 
     "tags": ["redstone", "pressure-plate", "weighted", "entity-trigger", "power"], 
-    "minecraftIds": ["minecraft:light_weighted_pressure_plate"], 
+    "minecraftIds": ["minecraft:light_weighted_pressure_plate", "minecraft:armor_stand"], 
     "dependencies": [], 
     "setup": {
         "cleanup": {
