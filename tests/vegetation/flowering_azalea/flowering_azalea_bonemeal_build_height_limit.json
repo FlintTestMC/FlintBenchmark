@@ -7,7 +7,7 @@
     "minecraftIds": ["minecraft:flowering_azalea", "minecraft:grass_block", "minecraft:bone_meal"], 
     "setup": {
         "cleanup": {
-            "region": [ [0, 0, -1], [3, 318, 1] ]
+            "region": [ [-6, 0, -6], [6, 319, 6] ]
         }, 
         "player": {
             "inventory": { "hotbar1": {"id": "minecraft:bone_meal", "count": 2} }, 
